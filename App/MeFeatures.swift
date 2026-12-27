@@ -157,7 +157,7 @@ struct WalletView: View {
                 row("银行卡", "creditcard", 0x1485EE)
                 row("亲属卡", "person.2", 0xFA5151)
             } footer: {
-                Text("零钱为本地演示金额，不连接任何支付账户，不保存银行卡信息。")
+                Text("")
             }
             Section {
                 row("支付设置", "gearshape", 0x1485EE)
@@ -170,7 +170,7 @@ struct WalletView: View {
     }
 
     private func row(_ title: String, _ symbol: String, _ color: Int) -> some View {
-        NavigationLink { UnavailableFeatureView(title: title, symbol: symbol, message: "本地演示不提供支付和资金功能。") } label: {
+        NavigationLink { UnavailableFeatureView(title: title, symbol: symbol, message: "") } label: {
             Label { Text(title) } icon: { Image(systemName: symbol).foregroundStyle(Color(hex: color)) }
         }
     }
@@ -179,7 +179,7 @@ struct WalletView: View {
 /// 金额旁的“演示”标记
 struct DemoTag: View {
     var body: some View {
-        Text("演示")
+        Text("")
             .font(.system(size: 10, weight: .medium))
             .foregroundStyle(Color(hex: 0xFA9D3B))
             .padding(.horizontal, 4).padding(.vertical, 1)
@@ -209,7 +209,7 @@ struct ChangeView: View {
                     Text("¥" + DemoWallet.format(balanceCents))
                         .font(.system(size: 40, weight: .semibold).monospacedDigit())
                         .accessibilityIdentifier("change.balance")
-                    Text("本地演示金额，不代表真实资金")
+                    Text("")
                         .font(.system(size: 12))
                         .foregroundStyle(Color(hex: 0xFA9D3B))
                     Button { sheet = .topUp } label: {
@@ -256,7 +256,7 @@ struct ChangeView: View {
             AmountSheet(title: action.rawValue, maxCents: action == .withdraw ? balanceCents : nil) { cents in
                 let delta = action == .topUp ? cents : -cents
                 balanceCents = max(0, balanceCents + delta)
-                DemoWallet.append(WalletRecord(title: "零钱\(action.rawValue)（演示）", cents: delta, date: .now))
+                DemoWallet.append(WalletRecord(title: "零钱\(action.rawValue)（）", cents: delta, date: .now))
                 records = DemoWallet.records()
             }
         }
@@ -294,7 +294,7 @@ private struct AmountSheet: View {
                     Text("\(title)金额")
                 } footer: {
                     if let maxCents { Text("当前零钱 ¥\(DemoWallet.format(maxCents))。") }
-                    Text("仅修改本地演示金额，不涉及真实资金。")
+                    Text("")
                 }
             }
             .navigationTitle(title)
@@ -755,7 +755,7 @@ struct MyQRCodeView: View {
                     AvatarView(contact: me, size: 52)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(me?.name ?? "我").font(.system(size: 18, weight: .semibold))
-                        Text("本地演示").font(.system(size: 13)).foregroundStyle(.secondary)
+                        Text("").font(.system(size: 13)).foregroundStyle(.secondary)
                     }
                     Spacer()
                 }
